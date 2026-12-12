@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MJ Scents · Artisanal Fragrance House</title>
+  <style>
+    :root {
+      --bg: #f4f6fa;
+      --surface: #ffffff;
+      --surface-soft: #f0f4ff;
+      --border: #e3e8f0;
+      --text: #161c2d;
+      --muted: #5c667a;
+      --accent: #3b5bfd;
+      --accent-dark: #253ec9;
+      --accent-soft: #eef2ff;
+      --gold: #c9a24b;
+      --success-bg: #eafaf1;
+      --success-text: #166534;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    /* Top Nav */
+    .navbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 20px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: inherit;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a.active {
+      color: var(--text);
+      font-weight: 600;
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .bag-pill {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    /* FIRST PAGE HERO SECTION */
+    .hero-page {
+      min-height: calc(100vh - 61px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px;
+      background: radial-gradient(circle at top, #ffffff 0%, #f4f6fa 55%, #eaeef6 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-card {
+      max-width: 1000px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 44px;
+      box-shadow: 0 18px 45px rgba(22, 28, 45, 0.05);
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .hero-img-container {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+      aspect-ratio: 4/5;
+      background: #161c2d;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mj-logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      margin-bottom: 20px;
+    }
+
+    .mj-monogram-small {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #161c2d;
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .mj-brand-title {
+      font-size: 2.3rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .mj-tagline {
+      font-size: 0.85rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      margin-top: 4px;
+      margin-bottom: 12px;
+    }
+
+    .hero-signature-title {
+      font-family: Georgia, serif;
+      font-size: 1.8rem;
+      font-style: italic;
+      color: #1a202c;
+      margin-bottom: 14px;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 28px;
+      line-height: 1.6;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .hero-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-highlights div strong {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .hero-highlights div span {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* Main Store Container */
+    .container {
+      max-width: 1180px;
+      margin: 32px auto 48px;
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .header-top h2 {
+      font-size: 1.35rem;
+    }
+
+    .badge {
+      background: var(--success-bg);
+      color: var(--success-text);
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .subtext {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .banner {
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 0.9rem;
+    }
+
+    .banner-info {
+      background: var(--surface-soft);
+      color: #243b8a;
+      border: 1px solid #dbe4ff;
+    }
+
+    .banner-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid #bbf7d0;
+    }
+
+    /* 3-Column Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: 240px 1fr 280px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .scent-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .scent-item:hover {
+      background: #f8fafc;
+    }
+
+    .scent-item.selected {
+      background: var(--accent-soft);
+      border-color: #c7d2fe;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #16a34a;
+      flex-shrink: 0;
+    }
+
+    /* Product card details */
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 22px;
+    }
+
+    .product-thumb-container {
+      width: 100%;
+      aspect-ratio: 4/5;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #161c2d;
+    }
+
+    .product-thumb-container img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .perfume-title-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .perfume-title-row h2 {
+      font-size: 1.25rem;
+    }
+
+    .price-tag {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--accent);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 14px 0;
+    }
+
+    .note-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+
+    .note-box span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .note-box strong {
+      font-size: 0.82rem;
+    }
+
+    .size-row {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0 16px;
+      flex-wrap: wrap;
+    }
+
+    .size-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .size-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .side-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .cart-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .total-line {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .hero-card {
+        grid-template-columns: 1fr;
+        padding: 24px;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .detail-grid {
+        grid-template-columns: 1fr;
+      }
+      .notes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <nav class="navbar">
+    <div class="nav-left">
+      <a href="#home" class="brand">
+        <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#161c2d"/>
+          <rect x="2" y="2" width="60" height="60" rx="12" stroke="#c9a24b" stroke-width="2.5"/>
+          <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#c9a24b" font-family="Georgia, serif" font-weight="bold" font-size="26" letter-spacing="1">MJ</text>
+        </svg>
+        <span>MJ Scents</span>
+      </a>
+      <div class="nav-links">
+        <a href="#home" class="active">Home</a>
+        <a href="#catalog">Fragrances</a>
+        <a href="#catalog">Discovery Sets</a>
+      </div>
+    </div>
+    <div class="nav-right">
+      <span>Signature Collection</span>
+      <a href="#catalog" class="bag-pill" id="bagCount">Bag: 0</a>
+    </div>
+  </nav>
+
+  <!-- FIRST PAGE: HERO & MJ SCENTS LOGO + SHY TOUCH BOTTLE -->
+  <section class="hero-page" id="home">
+    <div class="hero-card">
+      <div class="hero-img-container">
+        <img class="hero-img" src="shy-touch.jpg" alt="MJ Scents Shy Touch Extrait de Parfum Bottle">
+      </div>
+      <div>
+        <div class="mj-logo-wrap">
+          <div class="mj-monogram-small">
+            <svg width="34" height="34" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <text x="50" y="58" text-anchor="middle" fill="#c9a24b" font-family="Georgia, serif" font-weight="bold" font-size="34">MJ</text>
+            </svg>
+          </div>
+          <h1 class="mj-brand-title">MJ Scents</h1>
+          <span class="mj-tagline">Extrait &amp; Fine Perfumery</span>
+          <h2 class="hero-signature-title">Shy Touch</h2>
+        </div>
+
+        <p class="hero-desc">
+          An intimate, enigmatic blend housed in our signature opaque black glass. Soft, velvet spices encounter deep dark florals and creamy woods, creating a subtle, magnetic aura that lingers close to the skin.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#catalog" class="btn-primary">Explore Fragrances</a>
+          <a href="#catalog" class="btn-secondary">Request 2 ml Sample</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div>
+            <strong>Extrait de Parfum</strong>
+            <span>28% oil concentration</span>
+          </div>
+          <div>
+            <strong>Signature Bottle</strong>
+            <span>Opaque faceted black glass</span>
+          </div>
+          <div>
+            <strong>Rich Dry-down</strong>
+            <span>Saffron, Iris &amp; Aged Oud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECOND SECTION: 3-COLUMN WORKSPACE -->
+  <main class="container" id="catalog">
+    <section class="card">
+      <div class="header-top">
+        <h2>MJ Scents · Fragrance Catalog</h2>
+        <span class="badge">Freshly Macerated</span>
+      </div>
+      <p class="subtext">Select a fragrance on the left to inspect its pyramid notes, pick a bottle size, and add to your bag.</p>
+    </section>
+
+    <div class="banner banner-info">
+      Complimentary 2 ml vial sample included with every order. Free shipping across Pakistan.
+    </div>
+
+    <div class="banner banner-success" id="statusBanner" style="display: none;"></div>
+
+    <section class="workspace">
+      <!-- Left Column: Fragrance List -->
+      <aside class="card">
+        <div class="side-title">Signature Line</div>
+        <div id="scentList"></div>
+      </aside>
+
+      <!-- Center Column: Active Fragrance Details -->
+      <article class="card" id="detailCard"></article>
+
+      <!-- Right Column: Bag & Quick Guide -->
+      <aside class="card">
+        <div class="side-title">Your MJ Bag</div>
+        <p class="subtext" id="emptyBagText">No bottles added yet.</p>
+        <ul class="cart-list" id="cartList"></ul>
+        <div class="total-line">
+          <span>Total</span>
+          <span id="cartTotal">PKR 0</span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script>
+    const fragrances = [
+      {
+        id: "shy-touch",
+        name: "Shy Touch",
+        concentration: "Extrait de Parfum · 28%",
+        basePrice: 5500,
+        top: "Velvet Fig, Cardamom, Rose",
+        heart: "Iris Petals, Saffron, Patchouli",
+        base: "Aged Oud, Warm Amber, Musks",
+        description: "An intimate, sophisticated blend where velvet spices and iris unfold over deep, resinous black oud and smooth warm amber. Enclosed in our signature faceted opaque black glass bottle with embossed gold foil.",
+        image: "shy-touch.jpg"
+      },
+      {
+        id: "coco-noir",
+        name: "Coco Noir",
+        concentration: "Eau de Parfum · 22%",
+        basePrice: 6500,
+        top: "Grapefruit, Bergamot, Rose",
+        heart: "Patchouli, Geranium, Jasmine",
+        base: "Tonka Bean, Sandalwood, Vanilla",
+        description: "A magnetic, nocturnal oriental blend. Opening with luminous citrus over a blooming heart of rose and jasmine, settling into a seductive dark base of Indonesian patchouli, sandalwood, and sweet tonka bean.",
+        image: "coco-noir.jpg"
+      },
+     
+    {
+        id: "white-oud",
+        name: "White Oud",
+        concentration: "Extrait de Parfum · 28%",
+        basePrice: 5800,
+        top: "White Pepper, Bergamot, Saffron",
+        heart: "Sweet Agarwood, White Rose, Frankincense",
+        base: "Creamy Sandalwood, White Musk, Ambergris",
+        description: "An ethereal, creamy interpretation of rare agarwood. Warm, luminous white rose and saffron soften rich, smoky oud into an elegant, velvety skin scent with clean white musks.",
+        image: "white-oud.jpg"
+      },
+      {
+        id: "baccarat",
+        name: "Baccarat",
+        concentration: "Extrait de Parfum · 30%",
+        basePrice: 6800,
+        top: "Saffron, Jasmine, Marigold",
+        heart: "Amberwood, Ambergris, Hedione",
+        base: "Fir Resin, Cedarwood, Warm Musks",
+        description: "An opulent, sweet, and airy masterpiece with poetic sillage. Luminous notes of saffron and jasmine bloom into rich amberwood and warm ambergris, anchored by crisp cedarwood and fir resin.",
+        image: "baccarat.jpg"
+      },
+    ];
+
+    const sizes = [
+      { label: "30 ml", multiplier: 0.75 },
+      { label: "50 ml", multiplier: 1 },
+      { label: "100 ml", multiplier: 1.55 }
+    ];
+
+    let selectedId = fragrances[0].id;
+    let selectedSizeIdx = 1;
+    const bag = [];
+
+    const scentListEl = document.getElementById("scentList");
+    const detailCardEl = document.getElementById("detailCard");
+    const cartListEl = document.getElementById("cartList");
+    const cartTotalEl = document.getElementById("cartTotal");
+    const bagCountEl = document.getElementById("bagCount");
+    const emptyBagTextEl = document.getElementById("emptyBagText");
+    const statusBannerEl = document.getElementById("statusBanner");
+
+    function formatPKR(amount) {
+      return `PKR ${amount.toLocaleString("en-PK")}`;
+    }
+
+    function getCurrentPrice(perfume, sizeIdx) {
+      return Math.round((perfume.basePrice * sizes[sizeIdx].multiplier) / 50) * 50;
+    }
+
+    function renderList() {
+      scentListEl.innerHTML = "";
+      fragrances.forEach((item) => {
+        const btn = document.createElement("button");
+        btn.className = `scent-item ${item.id === selectedId ? "selected" : ""}`;
+        btn.innerHTML = `<span>${item.name}</span><span class="dot"></span>`;
+        btn.onclick = () => {
+          selectedId = item.id;
+          selectedSizeIdx = 1;
+          renderList();
+          renderDetail();
+        };
+        scentListEl.appendChild(btn);
+      });
+    }
+
+    function renderDetail() {
+      const perfume = fragrances.find((f) => f.id === selectedId);
+      const price = getCurrentPrice(perfume, selectedSizeIdx);
+
+      detailCardEl.innerHTML = `
+        <div class="detail-grid">
+          <div class="product-thumb-container">
+            <img src="${perfume.image}" alt="${perfume.name}">
+          </div>
+          <div>
+            <div class="perfume-title-row">
+              <div>
+                <h2>${perfume.name}</h2>
+                <p class="subtext">${perfume.concentration}</p>
+              </div>
+              <div class="price-tag">${formatPKR(price)}</div>
+            </div>
+            <p class="subtext" style="margin-bottom: 12px;">${perfume.description}</p>
+
+            <div class="notes-grid">
+              <div class="note-box"><span>Top Notes</span><strong>${perfume.top}</strong></div>
+              <div class="note-box"><span>Heart Notes</span><strong>${perfume.heart}</strong></div>
+              <div class="note-box"><span>Base Notes</span><strong>${perfume.base}</strong></div>
+            </div>
+
+            <div class="size-row" id="sizeRow"></div>
+
+            <div class="actions">
+              <button class="btn-primary" id="addBtn">Add to Bag — ${formatPKR(price)}</button>
+              <button class="btn-secondary" id="sampleBtn">Request 2 ml Sample</button>
+            </div>
+          </div>
+        </div>
+      `;
+
+      const sizeRowEl = document.getElementById("sizeRow");
+      sizes.forEach((s, idx) => {
+        const b = document.createElement("button");
+        b.className = `size-btn ${idx === selectedSizeIdx ? "active" : ""}`;
+        b.textContent = s.label;
+        b.onclick = () => {
+          selectedSizeIdx = idx;
+          renderDetail();
+        };
+        sizeRowEl.appendChild(b);
+      });
+
+      document.getElementById("addBtn").onclick = () => {
+        bag.push({
+          title: `${perfume.name} (${sizes[selectedSizeIdx].label})`,
+          price
+        });
+        showBanner(`Added ${perfume.name} (${sizes[selectedSizeIdx].label}) to your MJ Scents bag.`);
+        renderBag();
+      };
+
+      document.getElementById("sampleBtn").onclick = () => {
+        showBanner(`2 ml vial sample of ${perfume.name} noted for your order.`);
+      };
+    }
+
+    function renderBag() {
+      cartListEl.innerHTML = "";
+      emptyBagTextEl.style.display = bag.length === 0 ? "block" : "none";
+      let total = 0;
+
+      bag.forEach((entry) => {
+        total += entry.price;
+        const li = document.createElement("li");
+        li.className = "cart-item";
+        li.innerHTML = `<span>${entry.title}</span><strong>${formatPKR(entry.price)}</strong>`;
+        cartListEl.appendChild(li);
+      });
+
+      cartTotalEl.textContent = formatPKR(total);
+      bagCountEl.textContent = `Bag: ${bag.length}`;
+    }
+
+    function showBanner(msg) {
+      statusBannerEl.textContent = msg;
+      statusBannerEl.style.display = "block";
+    }
+
+    renderList();
+    renderDetail();
+    renderBag();
+  </script>
+</body>
+</html>
